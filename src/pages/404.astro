@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/base';
+---
+
+<BaseLayout title="404" description="页面不存在。">
+  <div
+    class="flex min-h-[75dvh] flex-col items-center justify-center gap-6 px-6 pt-24 text-center"
+  >
+    <p class="font-mono text-7xl text-accent/70">404</p>
+    <h1 class="text-2xl font-semibold tracking-tight">这一页还在归档中</h1>
+    <p class="text-fg-muted">地址可能变了，或者它从来没存在过。</p>
+    <a href={withBase('/')} class="pill-link">
+      回到首页
+      <i class="ph ph-arrow-right" aria-hidden="true"></i>
+    </a>
+  </div>
+</BaseLayout>

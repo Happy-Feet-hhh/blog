@@ -1,99 +1,97 @@
-# 🍥Fuwari  
-![Node.js >= 20](https://img.shields.io/badge/node.js-%3E%3D20-brightgreen) 
-![pnpm >= 9](https://img.shields.io/badge/pnpm-%3E%3D9-blue) 
-[![DeepWiki](https://img.shields.io/badge/DeepWiki-saicaca%2Ffuwari-blue.svg?logo=data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAyCAYAAAAnWDnqAAAAAXNSR0IArs4c6QAAA05JREFUaEPtmUtyEzEQhtWTQyQLHNak2AB7ZnyXZMEjXMGeK/AIi+QuHrMnbChYY7MIh8g01fJoopFb0uhhEqqcbWTp06/uv1saEDv4O3n3dV60RfP947Mm9/SQc0ICFQgzfc4CYZoTPAswgSJCCUJUnAAoRHOAUOcATwbmVLWdGoH//PB8mnKqScAhsD0kYP3j/Yt5LPQe2KvcXmGvRHcDnpxfL2zOYJ1mFwrryWTz0advv1Ut4CJgf5uhDuDj5eUcAUoahrdY/56ebRWeraTjMt/00Sh3UDtjgHtQNHwcRGOC98BJEAEymycmYcWwOprTgcB6VZ5JK5TAJ+fXGLBm3FDAmn6oPPjR4rKCAoJCal2eAiQp2x0vxTPB3ALO2CRkwmDy5WohzBDwSEFKRwPbknEggCPB/imwrycgxX2NzoMCHhPkDwqYMr9tRcP5qNrMZHkVnOjRMWwLCcr8ohBVb1OMjxLwGCvjTikrsBOiA6fNyCrm8V1rP93iVPpwaE+gO0SsWmPiXB+jikdf6SizrT5qKasx5j8ABbHpFTx+vFXp9EnYQmLx02h1QTTrl6eDqxLnGjporxl3NL3agEvXdT0WmEost648sQOYAeJS9Q7bfUVoMGnjo4AZdUMQku50McDcMWcBPvr0SzbTAFDfvJqwLzgxwATnCgnp4wDl6Aa+Ax283gghmj+vj7feE2KBBRMW3FzOpLOADl0Isb5587h/U4gGvkt5v60Z1VLG8BhYjbzRwyQZemwAd6cCR5/XFWLYZRIMpX39AR0tjaGGiGzLVyhse5C9RKC6ai42ppWPKiBagOvaYk8lO7DajerabOZP46Lby5wKjw1HCRx7p9sVMOWGzb/vA1hwiWc6jm3MvQDTogQkiqIhJV0nBQBTU+3okKCFDy9WwferkHjtxib7t3xIUQtHxnIwtx4mpg26/HfwVNVDb4oI9RHmx5WGelRVlrtiw43zboCLaxv46AZeB3IlTkwouebTr1y2NjSpHz68WNFjHvupy3q8TFn3Hos2IAk4Ju5dCo8B3wP7VPr/FGaKiG+T+v+TQqIrOqMTL1VdWV1DdmcbO8KXBz6esmYWYKPwDL5b5FA1a0hwapHiom0r/cKaoqr+27/XcrS5UwSMbQAAAABJRU5ErkJggg==)](https://deepwiki.com/saicaca/fuwari)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=shield&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_shield&issueType=license)
+# 拾光志 · 个人博客
 
-A static blog template built with [Astro](https://astro.build).
+一座静态优先的个人生活档案馆：**Astro 7** 出 HTML，**Vue 3** 岛屿负责交互，**Tailwind CSS v4** 排版，内容全部来自本地文件。仓库即站点，无数据库、无评论、无追踪脚本。
 
-[**🖥️ Live Demo (Vercel)**](https://fuwari.vercel.app)
+## 技术栈
 
-![Preview Image](https://raw.githubusercontent.com/saicaca/resource/main/fuwari/home.png)
+| 层 | 技术 |
+| --- | --- |
+| 框架 | Astro 7.2.8（静态生成，Rust 编译器 + Vite 8） |
+| 交互 | Vue 3.5（`@astrojs/vue` 岛屿架构） |
+| 样式 | Tailwind CSS 4.3（`@tailwindcss/vite` + CSS 变量语义主题） |
+| 内容 | Astro Content Collections（本地 Markdown + zod schema） |
+| 字体 | 自托管 Variable 字体：Space Grotesk / Noto Sans SC / JetBrains Mono |
+| 地图 | Leaflet + CARTO 免费底图（免 Key） |
+| 其它 | @astrojs/rss、@astrojs/sitemap、Shiki 双主题代码高亮、Phosphor 图标 |
 
-🌏 README in
-[**中文**](https://github.com/saicaca/fuwari/blob/main/docs/README.zh-CN.md) /
-[**日本語**](https://github.com/saicaca/fuwari/blob/main/docs/README.ja.md) /
-[**한국어**](https://github.com/saicaca/fuwari/blob/main/docs/README.ko.md) /
-[**Español**](https://github.com/saicaca/fuwari/blob/main/docs/README.es.md) /
-[**ไทย**](https://github.com/saicaca/fuwari/blob/main/docs/README.th.md) /
-[**Tiếng Việt**](https://github.com/saicaca/fuwari/blob/main/docs/README.vi.md) /
-[**Bahasa Indonesia**](https://github.com/saicaca/fuwari/blob/main/docs/README.id.md) (Provided by the community and may not always be up-to-date)
+## 常用命令
 
-## ✨ Features
+```bash
+npm install        # 安装依赖
+npm run dev        # 开发服务器 http://localhost:4321
+npm run build      # 产出 dist/
+npm run preview    # 本地预览构建结果
+npm run check      # astro check 类型检查
+```
 
-- [x] Built with [Astro](https://astro.build) and [Tailwind CSS](https://tailwindcss.com)
-- [x] Smooth animations and page transitions
-- [x] Light / dark mode
-- [x] Customizable theme colors & banner
-- [x] Responsive design
-- [x] Search functionality with [Pagefind](https://pagefind.app/)
-- [x] [Markdown extended features](https://github.com/saicaca/fuwari?tab=readme-ov-file#-markdown-extended-syntax)
-- [x] Table of contents
-- [x] RSS feed
+## 换成你自己的站点（★ 只改配置文件 ★）
 
-## 🚀 Getting Started
+1. **站点身份**：编辑 `src/config/site.ts` —— 站名、作者、社交链接、导航、页脚、开屏文案全在这里
+2. **正式域名**：`astro.config.mjs` 的 `site` 与 `site.ts` 的 `url`、`public/robots.txt` 三处同步修改
+3. **关于页**：编辑 `src/config/about.ts`
+4. **开屏背景图**：替换 `public/images/hero.jpg`
 
-1. Create your blog repository:
-    - [Generate a new repository](https://github.com/saicaca/fuwari/generate) from this template or fork this repository.
-    - Or run one of the following commands:
-       ```sh
-       npm create fuwari@latest
-       yarn create fuwari
-       pnpm create fuwari@latest
-       bun create fuwari@latest
-       deno run -A npm:create-fuwari@latest
-       ```
-2. To edit your blog locally, clone your repository, run `pnpm install` to install dependencies.
-    - Install [pnpm](https://pnpm.io) `npm install -g pnpm` if you haven't.
-3. Edit the config file `src/config.ts` to customize your blog.
-4. Run `pnpm new-post <filename>` to create a new post and edit it in `src/content/posts/`.
-5. Deploy your blog to Vercel, Netlify, GitHub Pages, etc. following [the guides](https://docs.astro.build/en/guides/deploy/). You need to edit the site configuration in `astro.config.mjs` before deployment.
+## 日常使用
 
-## 📝 Frontmatter of Posts
+### 写文章
+
+在 `src/content/blog/` 新建 `my-post.md`：
 
 ```yaml
 ---
-title: My First Blog Post
-published: 2023-09-09
-description: This is the first post of my new Astro blog.
-image: ./cover.jpg
-tags: [Foo, Bar]
-category: Front-end
-draft: false
-lang: jp      # Set only if the post's language differs from the site's language in `config.ts`
+title: '文章标题'
+description: '一句话摘要'
+date: 2026-09-01
+category: '技术'          # 分类（列表页 Tab 自动收集）
+tags: ['Astro']           # 可选
+mood: 'quiet'             # 可选：quiet/thoughtful/inspired/happy...
+cover: '/images/covers/xxx.jpg'  # 可选，图片放 public/images/covers/
+featured: true            # 可选，首页精选优先展示
+visibility: 'public'      # public | hidden（hidden 不出现在列表/归档/RSS）
 ---
 ```
 
-## 🧩 Markdown Extended Syntax
+正文即标准 Markdown（GFM 表格、任务清单、代码块开箱即用，代码高亮亮暗自适应）。
 
-In addition to Astro's default support for [GitHub Flavored Markdown](https://github.github.com/gfm/), several extra Markdown features are included:
+### 加照片
 
-- Admonitions ([Preview and Usage](https://fuwari.vercel.app/posts/markdown-extended/#admonitions))
-- GitHub repository cards ([Preview and Usage](https://fuwari.vercel.app/posts/markdown-extended/#github-repository-cards))
-- Enhanced code blocks with Expressive Code ([Preview](https://fuwari.vercel.app/posts/expressive-code/) / [Docs](https://expressive-code.com/))
+1. 图片放进 `src/assets/photos/`（走 astro:assets 自动优化）
+2. 在 `src/data/photos.ts` 登记一条元数据（标题/日期/相机/镜头/胶卷/参数/地点）
 
-## ⚡ Commands
+### 加足迹
 
-All commands are run from the root of the project, from a terminal:
+在 `src/data/places.ts` 加一行 `{ name, lat, lng, date, description }`。
 
-| Command                    | Action                                              |
-|:---------------------------|:----------------------------------------------------|
-| `pnpm install`             | Installs dependencies                               |
-| `pnpm dev`                 | Starts local dev server at `localhost:4321`         |
-| `pnpm build`               | Build your production site to `./dist/`             |
-| `pnpm preview`             | Preview your build locally, before deploying        |
-| `pnpm check`               | Run checks for errors in your code                  |
-| `pnpm format`              | Format your code using Biome                        |
-| `pnpm new-post <filename>` | Create a new post                                   |
-| `pnpm astro ...`           | Run CLI commands like `astro add`, `astro check`    |
-| `pnpm astro --help`        | Get help using the Astro CLI                        |
+### 加歌
 
-## ✏️ Contributing
+把 mp3 放进 `public/music/`，在 `src/data/playlist.ts` 把 `src` 改为 `/music/文件名.mp3`。
 
-Check out the [Contributing Guide](https://github.com/saicaca/fuwari/blob/main/CONTRIBUTING.md) for details on how to contribute to this project.
+## 架构与扩展
 
-## 📄 License
+- **页面**：`src/pages/` 下每个 `.astro` 一个路由；导航由 `site.ts` 的 `nav` 数组驱动，加页面 = 加组件 + 加一项（`enabled` 控制显隐）
+- **交互组件**：`src/components/vue/` 下的岛屿，水合时机按需选择（`client:load` / `client:visible`），静态内容一律留在 Astro 层
+- **数据**：文章走 Content Collections；相册/足迹/歌单是纯 TS 数据模块；新增内容类型 = 新增一个数据文件
+- **主题**：`src/styles/global.css` 里 `:root` / `.dark` 两组语义变量，组件只消费 `bg-bg text-fg text-accent` 等语义类
 
-This project is licensed under the MIT License.
+⚠️ **已知约束**：不要在 Vue 岛屿里使用 `<Teleport to="body">`（Astro 7 岛屿 SSR 水合会破坏前序 DOM）；用 `position: fixed` + 岛屿容器 `display: contents` 等价实现。Vue `<Transition>` 建议显式传 `:duration`，避免在减动效环境下 transitionend 不触发导致元素无法卸载。
 
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari.svg?type=large&issueType=license)](https://app.fossa.com/projects/git%2Bgithub.com%2Fsaicaca%2Ffuwari?ref=badge_large&issueType=license)
+## 目录结构
+
+```
+src/
+├─ styles/global.css      # 设计系统（语义变量/玻璃卡片/胶片颗粒/prose）
+├─ config/                # ★ site.ts 站点身份 / about.ts 关于页
+├─ content.config.ts      # blog 集合 schema
+├─ content/blog/          # Markdown 文章
+├─ data/                  # photos / places / playlist
+├─ layouts/BaseLayout.astro
+├─ components/astro/      # 静态组件（Navbar/Footer/PostCard...）
+├─ components/vue/        # 交互岛屿（播放器/搜索/TOC/Lightbox/地图/打字机）
+├─ composables/usePlayer.ts
+├─ utils/                 # 日期/阅读时长/文章工具
+└─ pages/                 # 首页/写作/归档/相册/足迹/关于/404/rss
+```
+
+## 部署
+
+纯静态输出，`npm run build` 后把 `dist/` 扔到任意静态托管（Vercel / Netlify / Cloudflare Pages / GitHub Pages / Nginx）即可。部署前记得改正式域名（见上）。

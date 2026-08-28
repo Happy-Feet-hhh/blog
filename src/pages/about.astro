@@ -1,25 +1,114 @@
 ---
-
-import { getEntry, render } from "astro:content";
-import Markdown from "@components/misc/Markdown.astro";
-import I18nKey from "../i18n/i18nKey";
-import { i18n } from "../i18n/translation";
-import MainGridLayout from "../layouts/MainGridLayout.astro";
-
-const aboutPost = await getEntry("spec", "about");
-
-if (!aboutPost) {
-	throw new Error("About page content not found");
-}
-
-const { Content } = await render(aboutPost);
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialDock from '../components/astro/SocialDock.astro';
+import { about } from '../config/about';
 ---
-<MainGridLayout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
-        <div class="card-base z-10 px-9 py-6 relative w-full ">
-            <Markdown class="mt-2">
-                <Content />
-            </Markdown>
+
+<BaseLayout title="关于" description={`${about.greeting}：${about.role}。`}>
+  <div class="mx-auto max-w-3xl px-6 pt-32 pb-8">
+    <!-- 头像与开场 -->
+    <header
+      class="flex flex-col items-start gap-8 md:flex-row md:items-center"
+      data-reveal
+    >
+      <div
+        class="grid size-24 shrink-0 place-items-center rounded-full bg-bg-soft text-4xl font-semibold text-accent"
+        aria-hidden="true"
+      >
+        {about.greeting.slice(-2, -1)}
+      </div>
+      <div>
+        <p class="mb-2 font-mono text-xs tracking-[0.22em] text-fg-muted uppercase">
+          About
+        </p>
+        <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">
+          {about.greeting}
+        </h1>
+        <p class="mt-2 text-fg-muted">{about.role}</p>
+        <div class="mt-5">
+          <SocialDock />
         </div>
-    </div>
-</MainGridLayout>
+      </div>
+    </header>
+
+    <!-- 自述 -->
+    <section class="mt-14 space-y-5" aria-label="自我介绍" data-reveal>
+      {
+        about.bio.map((paragraph) => (
+          <p class="leading-loose text-fg/90">{paragraph}</p>
+        ))
+      }
+    </section>
+
+    <!-- 技能 -->
+    <section class="mt-16" aria-label="技能" data-reveal>
+      <h2 class="mb-6 text-xl font-semibold tracking-tight">手头的事</h2>
+      <div class="grid gap-6 sm:grid-cols-3">
+        {
+          about.skills.map((group) => (
+            <div class="glass-card p-5">
+              <h3 class="mb-3 font-mono text-xs tracking-[0.2em] text-fg-muted uppercase">
+                {group.group}
+              </h3>
+              <ul class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li class="chip">{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 经历时间线 -->
+    <section class="mt-16" aria-label="经历" data-reveal>
+      <h2 class="mb-6 text-xl font-semibold tracking-tight">走过的路</h2>
+      <ol class="space-y-8 border-l border-line pl-6">
+        {
+          about.timeline.map((item) => (
+            <li class="relative">
+              <span
+                class="absolute top-1.5 -left-[1.72rem] size-2.5 rounded-full border-2 border-bg bg-accent"
+                aria-hidden="true"
+              />
+              <p class="font-mono text-xs text-fg-muted">{item.period}</p>
+              <h3 class="mt-1 font-semibold">
+                {item.title}
+                <span class="ml-2 text-sm font-normal text-fg-muted">
+                  {item.org}
+                </span>
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-fg-muted">
+                {item.description}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- 正在做 -->
+    <section class="mt-16" aria-label="正在做" data-reveal>
+      <h2 class="mb-6 text-xl font-semibold tracking-tight">正在做</h2>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {
+          about.now.map((card) => (
+            <div class="glass-card p-5">
+              <p class="font-mono text-xs tracking-[0.2em] text-fg-muted uppercase">
+                {card.label}
+              </p>
+              <p class="mt-2 text-sm leading-relaxed font-medium">{card.value}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section class="mt-16" aria-label="联系方式" data-reveal>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">说句话</h2>
+      <p class="leading-loose text-fg/90">{about.contact}</p>
+    </section>
+  </div>
+</BaseLayout>

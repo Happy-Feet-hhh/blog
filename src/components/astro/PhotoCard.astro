@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import type { Photo } from '../../data/photos';
+
+interface Props {
+  photo: Photo;
+  eager?: boolean;
+}
+
+const { photo, eager = false } = Astro.props;
+const metaLine = `${photo.camera} · ${photo.filmStock} · ${photo.settings}`;
+---
+
+<figure
+  class="group relative cursor-zoom-in overflow-hidden rounded-2xl"
+  data-lightbox
+  data-full={photo.src.src}
+  data-title={photo.title}
+  data-meta={metaLine}
+  data-desc={photo.description}
+>
+  <Image
+    src={photo.src}
+    alt={photo.description}
+    class="h-auto w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+    loading={eager ? 'eager' : 'lazy'}
+  />
+  <figcaption
+    class="absolute inset-x-0 bottom-0 translate-y-2 bg-linear-to-t from-black/65 to-transparent p-4 pt-10 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+  >
+    <p class="text-sm font-medium text-white">{photo.title}</p>
+    <p class="mt-1 font-mono text-[11px] text-white/75">{metaLine}</p>
+  </figcaption>
+</figure>

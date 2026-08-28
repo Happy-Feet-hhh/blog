@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroTypewriter from '../components/vue/HeroTypewriter.vue';
+import PostCard from '../components/astro/PostCard.astro';
+import SectionHeading from '../components/astro/SectionHeading.astro';
+import PhotoCard from '../components/astro/PhotoCard.astro';
+import SocialDock from '../components/astro/SocialDock.astro';
+import { withBase } from '../utils/base';
+import { getPublicPosts, toMeta } from '../utils/posts';
+import { photos } from '../data/photos';
+import { site } from '../config/site';
+
+const posts = await getPublicPosts();
+const featuredPosts = posts.filter((p) => p.data.featured);
+const fillerPosts = posts.filter((p) => !p.data.featured);
+// 精选不足 3 篇时用最新文章补齐
+const featured = [...featuredPosts, ...fillerPosts].slice(0, 3).map(toMeta);
+const galleryPicks = photos.slice(0, 6);
+---
+
+<BaseLayout>
+  <!-- 全屏影像开屏：排版配方参考 spring_blogs HomeHero（墨绿遮罩 + 左对齐 + 波浪底部） -->
+  <section
+    class="relative isolate min-h-[100dvh] overflow-hidden px-4 pt-24 text-white sm:px-6 lg:px-8"
+  >
+    <div class="absolute inset-0" aria-hidden="true">
+    <img
+      src={withBase(site.hero.image)}
+      alt=""
+      class="absolute inset-0 h-full w-full object-cover object-[62%_center] brightness-[0.82] saturate-[1.14] dark:brightness-[0.7]"
+      loading="eager"
+      fetchpriority="high"
+    />
+      <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(23,33,27,0.82)_0%,rgba(23,33,27,0.46)_42%,rgba(23,33,27,0.12)_74%),linear-gradient(180deg,rgba(23,33,27,0.24)_0%,rgba(23,33,27,0.08)_50%,rgba(23,33,27,0.62)_100%)]">
+      </div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_42%,rgba(247,248,241,0.2),transparent_34%),radial-gradient(circle_at_68%_28%,rgba(217,134,95,0.22),transparent_32%)] dark:bg-[radial-gradient(circle_at_20%_42%,rgba(241,244,234,0.13),transparent_34%),radial-gradient(circle_at_68%_28%,rgba(241,167,124,0.18),transparent_32%)]">
+      </div>
+    </div>
+
+    <div
+      class="relative z-10 mx-auto flex min-h-[calc(100dvh-6rem)] w-full max-w-6xl flex-col justify-center pb-40 sm:pb-44"
+    >
+      <div class="max-w-full">
+        <!-- 头像胶囊芯片 -->
+        {
+          site.hero.avatar && (
+            <div class="inline-flex max-w-full items-center gap-3 rounded-full border border-white/22 bg-white/14 px-3 py-2 shadow-[0_18px_60px_-32px_rgba(0,0,0,0.65)] backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5">
+              <img
+                src={withBase(site.hero.avatar)}
+                alt={`${site.author} 的头像`}
+                width="44"
+                height="44"
+                class="size-11 rounded-full border border-white/45 bg-white/55 object-cover p-0.5"
+                loading="eager"
+              />
+              <span class="min-w-0 text-[13px] font-medium text-white/80">
+                {site.hero.bio}
+              </span>
+            </div>
+          )
+        }
+
+        <div class="mt-8 max-w-full space-y-5">
+          <h1
+            class="text-4xl leading-[1.15] font-semibold tracking-tight text-balance text-white drop-shadow-[0_18px_48px_rgba(0,0,0,0.28)] sm:text-5xl md:text-6xl"
+          >
+            <HeroTypewriter client:load lines={[site.name, ...site.hero.lines]} />
+          </h1>
+          <p class="max-w-[32rem] text-[15px] leading-8 text-white/75 md:text-base">
+            {site.hero.subtitle}
+          </p>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={withBase('/writing/')}
+            class="inline-flex items-center gap-2 rounded-full bg-bg px-5 py-3 text-sm font-semibold text-fg shadow-[0_18px_42px_-24px_rgba(0,0,0,0.7)] transition-transform duration-300 hover:-translate-y-0.5"
+          >
+            <i class="ph ph-pen-nib" aria-hidden="true"></i>
+            文章
+          </a>
+          <a
+            href={withBase('/gallery/')}
+            class="inline-flex items-center gap-2 rounded-full border border-white/24 bg-white/12 px-5 py-3 text-sm font-medium text-white/85 backdrop-blur-md transition-colors duration-300 hover:border-white/40 hover:bg-white/20 hover:text-white"
+          >
+            <i class="ph ph-camera" aria-hidden="true"></i>
+            相册
+          </a>
+          <div
+            class="[&_a]:border-white/30 [&_a]:bg-white/10 [&_a]:text-white [&_a:hover]:border-white/70 [&_a:hover]:text-white"
+          >
+            <SocialDock />
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部统计 + 进入首页 -->
+      <div
+        class="absolute inset-x-0 bottom-24 mx-auto flex w-full max-w-6xl items-end justify-between px-2 text-[13px] text-white/70 sm:bottom-28"
+      >
+        <div
+          class="hidden items-center gap-3 rounded-full border border-white/16 bg-white/12 px-4 py-2 shadow-[0_14px_48px_-32px_rgba(0,0,0,0.8)] backdrop-blur-md sm:flex"
+        >
+          <i class="ph ph-feather text-accent-soft" aria-hidden="true"></i>
+          <span>{posts.length} 篇文章</span>
+          <span class="h-1 w-1 rounded-full bg-white/35"></span>
+          <span>{photos.length} 张照片</span>
+        </div>
+        <a
+          href="#content"
+          class="inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/12 px-4 py-2 shadow-[0_14px_48px_-32px_rgba(0,0,0,0.8)] backdrop-blur-md transition-colors hover:border-white/35 hover:text-white sm:ml-auto"
+        >
+          进入首页
+          <i class="ph ph-arrow-down" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- 底部四层波浪 -->
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[3]" aria-hidden="true">
+      <svg
+        class="waves"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 24 150 28"
+        preserveAspectRatio="none"
+        shape-rendering="auto"
+      >
+        <defs>
+          <path
+            id="hero-gentle-wave"
+            d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z"
+            fill="none"
+          ></path>
+        </defs>
+        <g class="wave-parallax">
+          <use href="#hero-gentle-wave" x="48" y="0" class="wave-layer-1"></use>
+          <use href="#hero-gentle-wave" x="48" y="3" class="wave-layer-2"></use>
+          <use href="#hero-gentle-wave" x="48" y="5" class="wave-layer-3"></use>
+          <use href="#hero-gentle-wave" x="48" y="7" class="wave-layer-4"></use>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-6">
+    <!-- 精选文章 -->
+    <section id="content" class="scroll-mt-16 py-20" aria-label="精选文章">
+      <SectionHeading
+        title="精选文章"
+        en="Featured Writing"
+        href="/writing"
+        linkText="全部文章"
+      />
+      <div class="grid gap-6 md:grid-cols-3" data-reveal>
+        {featured.map((post, i) => <PostCard post={post} eager={i === 0} />)}
+      </div>
+    </section>
+
+    <!-- 相册精选：横向滚动轨道 -->
+    <section class="py-10" aria-label="相册精选">
+      <SectionHeading title="相册精选" href="/gallery" linkText="进入相册" />
+      <div
+        class="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-3"
+        data-reveal
+      >
+        {
+          galleryPicks.map((photo) => (
+            <div class="w-60 shrink-0 snap-start md:w-72">
+              <PhotoCard photo={photo} />
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 结语 -->
+    <section class="py-24 text-center" aria-label="结语" data-reveal>
+      <p class="mx-auto max-w-[26ch] text-xl leading-relaxed italic text-fg-muted md:text-2xl">
+        “{site.footer.quote}”
+      </p>
+    </section>
+  </div>
+</BaseLayout>

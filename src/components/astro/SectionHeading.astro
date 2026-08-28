@@ -1,0 +1,30 @@
+---
+import { withBase } from '../../utils/base';
+
+interface Props {
+  title: string;
+  /** 英文小标（等宽字体）。为守住"小标克制"原则，每页最多用一处 */
+  en?: string;
+  href?: string;
+  linkText?: string;
+}
+
+const { title, en, href, linkText = '查看全部' } = Astro.props;
+---
+
+<div class="mb-10 flex items-end justify-between gap-6" data-reveal>
+  <div>
+    {en && (
+      <p class="mb-2 font-mono text-xs uppercase tracking-[0.22em] text-fg-muted">{en}</p>
+    )}
+    <h2 class="text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
+  </div>
+  {
+    href && (
+      <a href={withBase(href)} class="pill-link shrink-0">
+        {linkText}
+        <i class="ph ph-arrow-right" aria-hidden="true" />
+      </a>
+    )
+  }
+</div>

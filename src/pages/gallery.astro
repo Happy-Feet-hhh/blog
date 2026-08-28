@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PhotoCard from '../components/astro/PhotoCard.astro';
+import { photos } from '../data/photos';
+---
+
+<BaseLayout title="相册" description="胶片扫描件与拍摄元数据：相机、镜头、胶卷与参数。">
+  <div class="mx-auto max-w-6xl px-6 pt-32 pb-8">
+    <header class="mb-12" data-reveal>
+      <p class="mb-2 font-mono text-xs tracking-[0.22em] text-fg-muted uppercase">
+        Gallery
+      </p>
+      <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">相册</h1>
+      <p class="mt-3 text-fg-muted">
+        {photos.length} 张底片，悬停查看拍摄信息，点击查看大图。
+      </p>
+    </header>
+
+    <div
+      class="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5"
+      data-reveal
+    >
+      {photos.map((photo, i) => <PhotoCard photo={photo} eager={i < 2} />)}
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WritingExplorer from '../../components/vue/WritingExplorer.vue';
+import { getPublicPosts, toMeta } from '../../utils/posts';
+
+const posts = (await getPublicPosts()).map(toMeta);
+---
+
+<BaseLayout title="文章" description="全部文章：技术笔记、生活随笔与胶片记录，支持搜索与分类。">
+  <div class="mx-auto max-w-4xl px-6 pt-32 pb-8">
+    <header class="mb-10" data-reveal>
+      <p class="mb-2 font-mono text-xs tracking-[0.22em] text-fg-muted uppercase">
+        Writing
+      </p>
+      <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">文章</h1>
+      <p class="mt-3 text-fg-muted">共 {posts.length} 篇，支持搜索与分类筛选。</p>
+    </header>
+
+    <div data-reveal style="--reveal-delay: 0.1s">
+      <WritingExplorer client:load posts={posts} />
+    </div>
+  </div>
+</BaseLayout>

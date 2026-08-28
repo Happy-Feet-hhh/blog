@@ -1,0 +1,5 @@
+# TODO: 部署后把域名换成 site.ts / astro.config.mjs 里的正式域名
+User-agent: *
+Allow: /
+
+Sitemap: https://happy-feet-hhh.github.io/blog/sitemap-index.xml

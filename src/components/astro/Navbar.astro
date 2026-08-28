@@ -1,0 +1,104 @@
+---
+import ThemeToggle from '../vue/ThemeToggle.vue';
+import { withBase } from '../../utils/base';
+import { site } from '../../config/site';
+
+const items = site.nav.filter((item) => item.enabled);
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isActive = (href: string) => {
+  const full = withBase(href).replace(/\/$/, '') || '/';
+  return full === '/' ? current === '/' : current === full || current.startsWith(`${full}/`);
+};
+---
+
+<header class="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4">
+  <nav
+    aria-label="主导航"
+    class="flex w-full max-w-4xl items-center justify-between gap-3"
+  >
+    <a
+      href={withBase('/')}
+      class="glass-card flex h-11 items-center rounded-full px-5 text-sm font-semibold tracking-wide transition-colors hover:text-accent-strong"
+    >
+      {site.name}
+      {
+        site.nameEn && (
+          <span class="ml-2 hidden font-mono text-xs font-normal text-fg-muted sm:inline">
+            {site.nameEn}
+          </span>
+        )
+      }
+    </a>
+
+    <div
+      class="glass-card hidden h-11 items-center gap-0.5 rounded-full px-1.5 md:flex"
+    >
+      {
+        items.map((item) => (
+          <a
+            href={withBase(item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'rounded-full px-3.5 py-1.5 text-sm transition-colors',
+              isActive(item.href)
+                ? 'bg-bg-soft font-medium text-accent-strong'
+                : 'text-fg-muted hover:text-fg',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <ThemeToggle client:load />
+    </div>
+
+    <div class="glass-card flex h-11 items-center gap-1 rounded-full px-1.5 md:hidden">
+      <ThemeToggle client:load />
+      <button
+        id="menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="打开菜单"
+        class="grid size-8 place-items-center rounded-full text-fg-muted hover:text-fg"
+      >
+        <i class="ph ph-list text-xl" aria-hidden="true"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<div
+  id="mobile-menu"
+  hidden
+  class="glass-card fixed inset-x-4 top-20 z-40 flex flex-col p-2 md:hidden"
+>
+  {
+    items.map((item) => (
+      <a
+        href={withBase(item.href)}
+        aria-current={isActive(item.href) ? 'page' : undefined}
+        class:list={[
+          'flex items-center justify-between rounded-2xl px-4 py-3 text-sm',
+          isActive(item.href)
+            ? 'bg-bg-soft font-medium text-accent-strong'
+            : 'text-fg-muted hover:bg-bg-soft hover:text-fg',
+        ]}
+      >
+        {item.label}
+        <span class="font-mono text-xs opacity-60">{item.en}</span>
+      </a>
+    ))
+  }
+</div>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const willShow = menu?.hasAttribute('hidden') ?? false;
+    menu?.toggleAttribute('hidden', !willShow);
+    btn.setAttribute('aria-expanded', String(willShow));
+    btn.setAttribute('aria-label', willShow ? '关闭菜单' : '打开菜单');
+  });
+</script>

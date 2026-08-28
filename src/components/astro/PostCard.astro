@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import { withBase } from '../../utils/base';
+import { formatDate, moodLabel } from '../../utils/format';
+import type { PostMeta } from '../../utils/post-meta';
+
+interface Props {
+  post: PostMeta;
+  eager?: boolean;
+}
+
+const { post, eager = false } = Astro.props;
+const mood = moodLabel(post.mood);
+const href = withBase(`/writing/${post.slug}/`);
+---
+
+<article
+  class="glass-card group flex h-full flex-col overflow-hidden transition-transform duration-500 ease-out hover:-translate-y-1.5"
+>
+  <a href={href} class="relative block aspect-[16/9] overflow-hidden" tabindex="-1" aria-hidden="true">
+    {
+      post.cover ? (
+        <Image
+          src={post.cover}
+          alt=""
+          width={1200}
+          height={675}
+          loading={eager ? 'eager' : 'lazy'}
+          class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+      ) : (
+        <div class="grid h-full w-full place-items-center bg-bg-soft">
+          <span class="text-6xl font-semibold text-accent/60 transition-colors duration-500 group-hover:text-accent">
+            {post.title.slice(0, 1)}
+          </span>
+        </div>
+      )
+    }
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-6">
+    <div class="flex items-center gap-3 font-mono text-xs text-fg-muted">
+      <time datetime={post.date}>{formatDate(new Date(post.date))}</time>
+      <span class="chip">{post.category}</span>
+      {mood && <span class="chip">{mood}</span>}
+    </div>
+
+    <h3 class="text-lg font-semibold leading-snug">
+      <a href={href} class="transition-colors group-hover:text-accent-strong">
+        {post.title}
+      </a>
+    </h3>
+
+    <p class="line-clamp-2 text-sm leading-relaxed text-fg-muted">{post.description}</p>
+  </div>
+</article>

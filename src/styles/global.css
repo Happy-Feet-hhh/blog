@@ -1,0 +1,310 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* class 策略暗色变体：配合 <html class="dark"> 切换 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* 语义变量：亮 / 暗两态。组件只消费语义变量，不感知主题                  */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: #f7f8f1;
+  --bg-soft: #eaf0e5;
+  --fg: #223326;
+  --fg-muted: #5f6d61;
+  --accent: #d9865f;
+  --accent-strong: #b96b45;
+  --accent-soft: #f1b894;
+  --line: rgb(34 51 38 / 0.14);
+  --card: rgb(255 255 255 / 0.62);
+  --card-solid: #fbfcf6;
+  --shadow-tint: rgb(34 51 38 / 0.1);
+  --grain-opacity: 0.035;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #17211b;
+  --bg-soft: #203027;
+  --fg: #f1f4ea;
+  --fg-muted: #a3b0a4;
+  --accent: #f1a77c;
+  --accent-strong: #f5c6a8;
+  --accent-soft: #f5c6a8;
+  --line: rgb(241 244 234 / 0.14);
+  --card: rgb(32 48 39 / 0.55);
+  --card-solid: #1d2a22;
+  --shadow-tint: rgb(0 0 0 / 0.4);
+  --grain-opacity: 0.05;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-soft: var(--bg-soft);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-card-solid: var(--card-solid);
+
+  --font-sans: "Space Grotesk Variable", "Noto Sans SC Variable", ui-sans-serif,
+    system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular",
+    Consolas, "Courier New", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hero 底部四层波浪（配方参考 spring_blogs；减动效环境被全局覆盖为静止） */
+.waves {
+  width: 100%;
+  height: 15vh;
+  min-height: 100px;
+  max-height: 150px;
+}
+.wave-parallax > use {
+  animation: wave-move 25s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
+}
+.wave-parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+  fill: color-mix(in oklab, var(--bg) 45%, transparent);
+}
+.wave-parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+  fill: color-mix(in oklab, var(--bg) 65%, transparent);
+}
+.wave-parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+  fill: color-mix(in oklab, var(--bg) 82%, transparent);
+}
+.wave-parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+  fill: var(--bg);
+}
+@keyframes wave-move {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--accent) 32%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--fg) 22%, transparent);
+    border-radius: 8px;
+    border: 2px solid var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  input[type="range"] {
+    accent-color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* 玻璃拟态卡片：单一圆角体系（卡片 1.5rem，交互控件全圆角） */
+  .glass-card {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    box-shadow: 0 18px 40px -24px var(--shadow-tint);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-fg-muted;
+  }
+
+  .pill-link {
+    @apply inline-flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-sm backdrop-blur transition-all duration-300;
+  }
+  .pill-link:hover {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    color: var(--accent-strong);
+    transform: translateY(-1px);
+  }
+
+  /* 文章排版：基于 typography 插件，颜色全部走语义变量 */
+  .prose-archive {
+    @apply prose max-w-none prose-headings:font-semibold;
+    --tw-prose-body: var(--fg);
+    --tw-prose-headings: var(--fg);
+    --tw-prose-lead: var(--fg-muted);
+    --tw-prose-links: var(--accent-strong);
+    --tw-prose-bold: var(--fg);
+    --tw-prose-counters: var(--accent-strong);
+    --tw-prose-bullets: var(--accent);
+    --tw-prose-hr: var(--line);
+    --tw-prose-quotes: var(--fg-muted);
+    --tw-prose-quote-borders: var(--accent);
+    --tw-prose-captions: var(--fg-muted);
+    --tw-prose-code: var(--accent-strong);
+    --tw-prose-th-borders: var(--line);
+    --tw-prose-td-borders: var(--line);
+  }
+  .prose-archive :is(h2, h3, h4) {
+    scroll-margin-top: 7rem;
+  }
+  .prose-archive :is(h2, h3):hover::after {
+    content: "#";
+    margin-left: 0.5rem;
+    color: var(--accent);
+    opacity: 0.65;
+  }
+  .prose-archive :where(img) {
+    border-radius: 0.9rem;
+  }
+
+  /* KaTeX 独立公式块 */
+  .prose-archive .katex-display-wrapper {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  /* Shiki 代码块（Astro 输出 .astro-code） */
+  .astro-code {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    padding: 1.1rem 1.2rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--fg-muted);
+    background: color-mix(in oklab, var(--bg) 72%, transparent);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    opacity: 0;
+    transition: opacity 0.25s ease, color 0.25s ease;
+    cursor: pointer;
+  }
+  .astro-code:hover .copy-btn,
+  .copy-btn:focus-visible {
+    opacity: 1;
+  }
+  .copy-btn:hover {
+    color: var(--accent-strong);
+  }
+  .copy-btn.copied {
+    color: var(--accent-strong);
+    opacity: 1;
+  }
+
+  /* 滚动入场：IntersectionObserver 加 .is-revealed */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s var(--ease-out-expo),
+      transform 0.7s var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* 胶片颗粒层：全屏固定、不参与交互，纯氛围 */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Shiki 双主题：暗色下切换到第二套 CSS 变量 */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}

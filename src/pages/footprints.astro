@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FootprintsMap from '../components/vue/FootprintsMap.vue';
+import { places } from '../data/places';
+---
+
+<BaseLayout title="足迹" description="去过的城市，钉在一张地图上。">
+  <div class="mx-auto max-w-6xl px-6 pt-32 pb-8">
+    <header class="mb-12" data-reveal>
+      <p class="mb-2 font-mono text-xs tracking-[0.22em] text-fg-muted uppercase">
+        Footprints
+      </p>
+      <h1 class="text-3xl font-semibold tracking-tight md:text-4xl">足迹</h1>
+      <p class="mt-3 text-fg-muted">
+        {places.length} 个地方。地图滚轮缩放默认关闭，点位列表在下方。
+      </p>
+    </header>
+
+    <div class="glass-card overflow-hidden rounded-3xl" data-reveal>
+      <FootprintsMap client:visible places={places} />
+    </div>
+
+    <section class="mt-12" aria-label="点位列表" data-reveal>
+      <h2 class="mb-6 text-xl font-semibold tracking-tight">全部点位</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          places.map((place) => (
+            <li class="glass-card p-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-semibold">{place.name}</h3>
+                <time class="font-mono text-xs text-fg-muted">{place.date}</time>
+              </div>
+              <p class="mt-2 text-sm leading-relaxed text-fg-muted">
+                {place.description}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

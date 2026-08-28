@@ -1,0 +1,37 @@
+---
+import SocialDock from './SocialDock.astro';
+import { withBase } from '../../utils/base';
+import { site } from '../../config/site';
+
+const year = new Date().getFullYear();
+const { quote, startYear, beian, beianUrl } = site.footer;
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto flex max-w-3xl flex-col items-center gap-5 px-6 py-14 text-center">
+    <p class="text-sm italic text-fg-muted">{quote}</p>
+    <SocialDock size="sm" />
+    <p class="text-xs text-fg-muted">
+      © {startYear}{year > startYear ? ` - ${year}` : ''} {site.author} ·
+      <a href={withBase('/')} class="transition-colors hover:text-accent-strong">{site.name}</a>
+      ·
+      <a
+        href={withBase('/rss.xml')}
+        class="font-mono transition-colors hover:text-accent-strong"
+        target="_blank"
+        rel="noopener"
+      >
+        RSS
+      </a>
+    </p>
+    {
+      beian && (
+        <p class="text-xs text-fg-muted">
+          <a href={beianUrl || '#'} target="_blank" rel="noopener noreferrer">
+            {beian}
+          </a>
+        </p>
+      )
+    }
+  </div>
+</footer>
